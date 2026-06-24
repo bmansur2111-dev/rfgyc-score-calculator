@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFGYC Калькулятор баллов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор баллов RFGYC 2025-2026</h1>
+        
+        <div class="section">
+            <h2>1. Возрастная категория</h2>
+            <label>
+                <input type="radio" name="category" value="junior" checked onchange="calculateScore()"> Junior (10-14 лет)
+            </label>
+            <label>
+                <input type="radio" name="category" value="senior" onchange="calculateScore()"> Senior (15-18 лет)
+            </label>
+        </div>
+
+        <div class="section">
+            <h2>2. Культивация и полив (Макс. 2 активные грядки)</h2>
+            <p class="hint">Выберите только те грядки, которые активировал судья в матче.</p>
+            
+            <div class="grid-plots">
+                <div class="plot-card gray">
+                    <h3>Серая грядка (Малые семена)</h3>
+                    <label><input type="checkbox" id="gray_active" onchange="calculateScore()"> Грядка активна</label>
+                    <div class="inputs">
+                        <label>Успешно посажено семян (0-6): 
+                            <input type="number" id="gray_success" min="0" max="6" value="0" onchange="calculateScore()">
+                        </label>
+                        <div class="senior-only hidden">
+                            <label>Семян не в ячейках (0-6): 
+                                <input type="number" id="gray_wrong_zone" min="0" max="6" value="0" onchange="calculateScore()">
+                            </label>
+                            <label>Ошибочных семян другого цвета: 
+                                <input type="number" id="gray_wrong_color" min="0" value="0" onchange="calculateScore()">
+                            </label>
+                        </div>
+                        <label><input type="checkbox" id="gray_water" onchange="calculateScore()"> Грядка полита (2 шарика)</label>
+                    </div>
+                </div>
+
+                <div class="plot-card green">
+                    <h3>Зеленая грядка (Средние семена)</h3>
+                    <label><input type="checkbox" id="green_active" onchange="calculateScore()"> Грядка активна</label>
+                    <div class="inputs">
+                        <label>Успешно посажено семян (0-6): 
+                            <input type="number" id="green_success" min="0" max="6" value="0" onchange="calculateScore()">
+                        </label>
+                        <div class="senior-only hidden">
+                            <label>Семян не в ячейках (0-6): 
+                                <input type="number" id="green_wrong_zone" min="0" max="6" value="0" onchange="calculateScore()">
+                            </label>
+                            <label>Ошибочных семян другого цвета: 
+                                <input type="number" id="green_wrong_color" min="0" value="0" onchange="calculateScore()">
+                            </label>
+                        </div>
+                        <label><input type="checkbox" id="green_water" onchange="calculateScore()"> Грядка полита (2 шарика)</label>
+                    </div>
+                </div>
+
+                <div class="plot-card orange">
+                    <h3>Оранжевая грядка (Большие семена)</h3>
+                    <label><input type="checkbox" id="orange_active" onchange="calculateScore()"> Грядка активна</label>
+                    <div class="inputs">
+                        <label>Успешно посажено семян (0-6): 
+                            <input type="number" id="orange_success" min="0" max="6" value="0" onchange="calculateScore()">
+                        </label>
+                        <div class="senior-only hidden">
+                            <label>Семян не в ячейках (0-6): 
+                                <input type="number" id="orange_wrong_zone" min="0" max="6" value="0" onchange="calculateScore()">
+                            </label>
+                            <label>Ошибочных семян другого цвета: 
+                                <input type="number" id="orange_wrong_color" min="0" value="0" onchange="calculateScore()">
+                            </label>
+                        </div>
+                        <label><input type="checkbox" id="orange_water" onchange="calculateScore()"> Грядка полита (2 шарика)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. Сбор урожая и сортировка фрукт</h2>
+            <div class="inputs">
+                <label>Красные фрукты (доставлены в "Fruits") (0-6): 
+                    <input type="number" id="fruits_red" min="0" max="6" value="0" onchange="calculateScore()">
+                </label>
+                <label>Черные фрукты (доставлены в "Waste") (0-6): 
+                    <input type="number" id="fruits_black" min="0" max="6" value="0" onchange="calculateScore()">
+                </label>
+                
+                <div class="senior-only hidden">
+                    <label>Красных фруктов ошибочно в Waste: 
+                        <input type="number" id="wrong_red" min="0" value="0" onchange="calculateScore()">
+                    </label>
+                    <label>Черных фруктов ошибочно в Fruits: 
+                        <input type="number" id="wrong_black" min="0" value="0" onchange="calculateScore()">
+                    </label>
+                    <label>Потревожено зеленых фруктов: 
+                        <input type="number" id="wrong_green" min="0" value="0" onchange="calculateScore()">
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section penalties">
+            <h2>4. Общие штрафы (Судейские)</h2>
+            <label>Количество общих нарушений (касания, выезд за поле и т.д.): 
+                <input type="number" id="penalties_count" min="0" value="0" onchange="calculateScore()">
+            </label>
+        </div>
+
+        <div class="total-score">
+            Итоговые баллы: <span id="total_points">0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
